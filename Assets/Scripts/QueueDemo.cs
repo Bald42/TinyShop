@@ -11,24 +11,38 @@ public class QueueDemo : MonoBehaviour
         AddToQueue("Саша");
         AddToQueue("Женя");
         ServeNextCustomer();
-        WhosNextPerson();
+        LogNextCustomer();
+        ServeNextCustomer();
+        ServeNextCustomer();
+        ServeNextCustomer();
     }
 
-    private void AddToQueue(string name)
+    private void AddToQueue(string customerName)
     {
-        _customers.Enqueue(name);
+        _customers.Enqueue(customerName);
     }
 
     private void ServeNextCustomer()
     {
-        if (_customers.TryDequeue(out string value))
+        if (_customers.TryDequeue(out string customerName))
         {
-            Debug.Log($"Обслужили {value}");
+            Debug.Log($"Обслужили {customerName}");
+        }
+        else
+        {
+            Debug.Log("Очередь пуста");
         }
     }
 
-    private void WhosNextPerson()
+    private void LogNextCustomer()
     {
-        Debug.Log($"Следующий {_customers.Peek()}");
+        if (_customers.TryPeek(out string customerName))
+        {
+            Debug.Log($"Следующий {customerName}");
+        }
+        else
+        {
+            Debug.Log("Очередь пуста");
+        }
     }
 }
