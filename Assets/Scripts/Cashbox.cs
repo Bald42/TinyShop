@@ -3,15 +3,15 @@ using UnityEngine;
 
 public class Cashbox : MonoBehaviour
 {
-    public event Action OnBought;
+    public event Action<int> OnBought;
     
     private void Start()
     {
-        Buy();
+        Buy(100);
     }
 
-    private void Buy()
+    private void Buy(int price)
     {
-        OnBought?.Invoke();
+        OnBought?.Invoke(price);
     }
 }

@@ -6,16 +6,16 @@ public class ShopWindow : MonoBehaviour
 
     private void Awake()
     {
-        cashbox.OnBought += OnBoughtHandler;
+        cashbox.OnBought += BoughtHandler;
     }
 
     private void OnDestroy()
     {
-        cashbox.OnBought -= OnBoughtHandler;
+        cashbox.OnBought -= BoughtHandler;
     }
 
-    private void OnBoughtHandler()
+    private void BoughtHandler(int price)
     {
-        Debug.Log("<color=green>DemoLog</color>");
+        Debug.Log($"<color=green>Купили за {price}</color>");
     }
 }
