@@ -21,6 +21,9 @@ public class DelegateDemo : MonoBehaviour
         _getPriceWithDiscount = price => price * 5 / 10;
         result = _getPriceWithDiscount(PRICE);
         Debug.Log($"Цена со скидкой 50%: {result}");
+        Func<int, int> getPrice = price => price * 5 / 10;
+        result = getPrice(100);
+        Debug.Log($"Цена со скидкой 50%: {result}");
     }
 
     private void LogPurchase()
